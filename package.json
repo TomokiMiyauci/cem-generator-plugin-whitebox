@@ -1,11 +1,11 @@
 {
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "@types/react": "^19",
+    "@whitebox/core": "npm:@jsr/whitebox__core@^0.4",
+    "@whitebox/react": "npm:@jsr/whitebox__react@^0.1.1",
     "custom-elements-manifest": "^2.1.0",
-    "@whitebox/core": "jsr:@whitebox/core@^0.4",
-    "@whitebox/react": "jsr:@whitebox/react@^0.1",
-    "react": "^19",
-    "@types/react": "^19"
+    "react": "^19"
   },
   "dependencies": {
     "@wc-toolkit/cem-generator": "^0.2.10",
@@ -13,10 +13,6 @@
     "typescript": "^6"
   },
   "peerDependencies": {
-    "@whitebox/core": "jsr:@whitebox/core@^0.4"
-  },
-  "scripts": {
-    "test": "deno test --allow-env --allow-read",
-    "check": "deno check --unstable-raw-imports"
+    "@whitebox/core": "npm:@jsr/whitebox__core@^0.4"
   }
 }
