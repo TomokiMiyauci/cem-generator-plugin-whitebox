@@ -37,8 +37,8 @@ export function customElementPlugin(): DetectorPlugin {
       context.sourceFile.forEachChild(function visit(node) {
         if (ts.isClassDeclaration(node) && node.name) {
           const className = node.name.text;
-          const tagName = getCustomElementTagName(node, context.checker) ??
-            undefined;
+          const tagName =
+            getCustomElementTagName(node, context.checker) ?? undefined;
           const classFragment: ClassFragment = { name: className, tagName };
 
           fragment[className] = classFragment;
@@ -223,7 +223,7 @@ function getCustomElementTagName(
   checker: ts.TypeChecker,
 ): string | null {
   const decorator = (ts.getDecorators(node) ?? []).find((item) =>
-    isWhiteboxDecorator(item, "customElement", checker)
+    isWhiteboxDecorator(item, "customElement", checker),
   );
 
   if (!decorator || !ts.isCallExpression(decorator.expression)) {
@@ -297,7 +297,7 @@ function getAttributes(
     }
 
     const decorator = (ts.getDecorators(member) ?? []).find((decorator) =>
-      isWhiteboxDecorator(decorator, "attr", context.checker)
+      isWhiteboxDecorator(decorator, "attr", context.checker),
     );
     if (!decorator) return result;
 
@@ -329,7 +329,7 @@ function getSlots(
 ): ClassFragment["slots"] | null {
   const decorators = ts.getDecorators(node) ?? [];
   const decorator = decorators.find((item) =>
-    isWhiteboxDecorator(item, "template", checker)
+    isWhiteboxDecorator(item, "template", checker),
   );
 
   if (!decorator || !ts.isCallExpression(decorator.expression)) {
@@ -366,7 +366,7 @@ function getSlots(
     );
 
     const name = nameAttribute
-      ? getAttributeValue(nameAttribute, checker) ?? ""
+      ? (getAttributeValue(nameAttribute, checker) ?? "")
       : "";
 
     if (names.has(name)) return;
@@ -392,10 +392,7 @@ function getAttributeValue(
 
   if (ts.isStringLiteral(initializer)) {
     return initializer.text;
-  } else if (
-    ts.isJsxExpression(initializer) &&
-    initializer.expression
-  ) {
+  } else if (ts.isJsxExpression(initializer) && initializer.expression) {
     const value = resolveStringValue(initializer.expression, checker);
 
     return value;
@@ -404,9 +401,7 @@ function getAttributeValue(
   return null;
 }
 
-function getTemplateExpressions(
-  template: ts.Expression,
-): ts.Node[] {
+function getTemplateExpressions(template: ts.Expression): ts.Node[] {
   const body = ts.isFunctionLike(template) ? template.body : undefined;
 
   if (!body) return [];
@@ -414,9 +409,7 @@ function getTemplateExpressions(
   return getReturnExpressions(body);
 }
 
-function getReturnExpressions(
-  body: ts.ConciseBody,
-): ts.Expression[] {
+function getReturnExpressions(body: ts.ConciseBody): ts.Expression[] {
   if (!ts.isBlock(body)) {
     return [body];
   }
@@ -446,7 +439,7 @@ function getParts(
 ): ClassFragment["cssParts"] | null {
   const decorators = ts.getDecorators(node) ?? [];
   const decorator = decorators.find((item) =>
-    isWhiteboxDecorator(item, "template", checker)
+    isWhiteboxDecorator(item, "template", checker),
   );
 
   if (!decorator || !ts.isCallExpression(decorator.expression)) {

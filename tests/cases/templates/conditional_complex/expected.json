@@ -9,10 +9,7 @@
           "customElement": false,
           "kind": "class",
           "name": "MyButton",
-          "slots": [
-            { "name": "primary" },
-            { "name": "secondary" }
-          ]
+          "slots": [{ "name": "primary" }, { "name": "secondary" }]
         }
       ],
       "exports": [],
