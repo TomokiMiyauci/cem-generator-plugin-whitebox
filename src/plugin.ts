@@ -299,10 +299,21 @@ function getAttributes(
     const decorator = (ts.getDecorators(member) ?? []).find((decorator) =>
       isWhiteboxDecorator(decorator, "attr", context.checker),
     );
-    if (!decorator) return result;
+    if (!decorator || !ts.isCallExpression(decorator.expression)) return result;
 
-    const name = member.name.getText();
-    const field = byName.get(name);
+    const argument = decorator.expression.arguments[0];
+
+    if (!argument) {
+      throw new Error("invalid argument");
+    }
+
+    const name = resolveStringValue(argument, context.checker);
+
+    if (typeof name !== "string") throw new Error("unreachable");
+
+    const fieldName = member.name.getText();
+
+    const field = byName.get(fieldName);
 
     if (!field || field.internal) return result;
 
@@ -315,7 +326,6 @@ function getAttributes(
         summary: field.summary,
         deprecated: field.deprecated,
         default: field.default,
-        fieldName: name,
       },
     ];
   }, []);

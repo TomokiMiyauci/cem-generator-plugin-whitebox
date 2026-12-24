@@ -14,7 +14,6 @@
           "attributes": [
             {
               "default": "null",
-              "fieldName": "count",
               "name": "count",
               "type": {
                 "text": "string | null"
