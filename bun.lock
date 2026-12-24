@@ -11,13 +11,13 @@
       "devDependencies": {
         "@types/node": "^26.6.6",
         "@types/react": "^19",
-        "@whitebox/core": "npm:@jsr/whitebox__core@^0.4",
+        "@whitebox/core": "npm:@jsr/whitebox__core@0.5.0",
         "@whitebox/react": "npm:@jsr/whitebox__react@^0.1.1",
         "custom-elements-manifest": "^2.1.0",
         "react": "^19",
       },
       "peerDependencies": {
-        "@whitebox/core": "npm:@jsr/whitebox__core@^0.4",
+        "@whitebox/core": "npm:@jsr/whitebox__core@^0.5",
       },
     },
   },
@@ -34,7 +34,7 @@
 
     "@wc-toolkit/cem-generator-utils": ["@wc-toolkit/cem-generator-utils@0.1.8", "", { "dependencies": { "typescript": "6.0.3" } }, "sha512-5GL/PhRI3YPoA/KiekYOwaWRfwLRQ6Bw3urVqrqJKXhxSx1vCg0NsA97qLbXmnP1iknrCe1pqO9lYmntVXJKRQ=="],
 
-    "@whitebox/core": ["@jsr/whitebox__core@0.4.2", "https://npm.jsr.io/~/11/@jsr/whitebox__core/0.4.2.tgz", { "dependencies": { "signal-polyfill": "^0.2.2" } }, "sha512-iFe/uiGKHATI6pBWfK/k5X6JWq5OZ4yrxSaJVcAomMqAnpo7sCtoT57eIIv4Sf5W8yARcD/LzzbbbSddagZE1w=="],
+    "@whitebox/core": ["@jsr/whitebox__core@0.5.0", "https://npm.jsr.io/~/11/@jsr/whitebox__core/0.5.0.tgz", { "dependencies": { "signal-polyfill": "^0.2.2" } }, "sha512-JBisNFnfXRIkQlcTvs/ntCeLmxlzeaaj13H5v6X8CaxKDLBiFAT6Kto8ozz6QWPTyL8kGMPAi8oRlmPhaymwsw=="],
 
     "@whitebox/react": ["@jsr/whitebox__react@0.1.1", "https://npm.jsr.io/~/11/@jsr/whitebox__react/0.1.1.tgz", { "dependencies": { "@jsr/whitebox__core": "^0.4.0", "@types/react": "^19", "@types/react-dom": "^19", "react-dom": "^19" } }, "sha512-8asmBDlDkDkAuCOovcXNBcRBU2FbATRgiYwBADdyODq9VhevfJ9rzVBh6YbjxOaFtWzzcvJFSyB2+BfEIw+UCw=="],
 
