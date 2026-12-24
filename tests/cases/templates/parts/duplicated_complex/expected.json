@@ -9,10 +9,7 @@
           "customElement": false,
           "kind": "class",
           "name": "MyButton",
-          "cssParts": [
-            { "name": "control" },
-            { "name": "label" }
-          ]
+          "cssParts": [{ "name": "control" }, { "name": "label" }]
         }
       ],
       "exports": [],

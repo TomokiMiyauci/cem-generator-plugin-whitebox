@@ -9,9 +9,11 @@
           "customElement": false,
           "kind": "class",
           "name": "MyButton",
-          "cssParts": [{
-            "name": "test"
-          }]
+          "cssParts": [
+            {
+              "name": "test"
+            }
+          ]
         }
       ],
       "exports": [],

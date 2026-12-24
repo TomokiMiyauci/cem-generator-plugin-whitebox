@@ -9,9 +9,11 @@
           "customElement": false,
           "kind": "class",
           "name": "MyButton",
-          "slots": [{
-            "name": ""
-          }]
+          "slots": [
+            {
+              "name": ""
+            }
+          ]
         }
       ],
       "exports": [],

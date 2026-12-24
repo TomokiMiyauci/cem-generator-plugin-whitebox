@@ -1,4 +1,4 @@
-// @ts-ignore virtual module
+// @ts-expect-error virtual module
 import { customElement } from "other-library";
 
 @customElement("my-button")
