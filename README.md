@@ -51,19 +51,19 @@ The argument must be statically resolvable to a string literal type.
 
 ### `@attr`
 
-The `@attr` decorator exposes an auto-accessor as an HTML attribute.
+The `@attr` decorator declares an auto-accessor as an HTML attribute.
 
 ```ts
 import { attr } from "@whitebox/core";
 
 export class MyButton extends HTMLElement {
-  @attr
-  accessor label: string | null = null;
+  @attr("foobar")
+  accessor fooBar: string | null = null;
 }
 ```
 
-The accessor name is used as the HTML attribute name. In this example, the
-`label` attribute is exposed.
+The decorator first arugment is used as the HTML attribute name. In this example, the
+`foobar` attribute is exposed.
 
 The plugin collects decorated accessors as entries in the class declaration's
 `attributes` field in the generated manifest.
