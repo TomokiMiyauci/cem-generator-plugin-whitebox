@@ -8,8 +8,6 @@
     "noUncheckedIndexedAccess": true,
     "noImplicitReturns": true,
     "noImplicitThis": true,
-    "noImplicitAny": true,
-    "jsx": "react-jsx",
-    "skipLibCheck": true
+    "noImplicitAny": true
   }
 }
