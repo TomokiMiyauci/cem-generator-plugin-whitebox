@@ -9,21 +9,17 @@ permissions:
   contents: read
 
 jobs:
-  # lint:
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Checkout
-  #       uses: actions/checkout@v7
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
 
-  #     - uses: denoland/setup-deno@v2
-  #       with:
-  #         cache: true
+      - name: Type Check
+        uses: devcontainers/ci@v0.3
+        with:
+          runCmd: task check:lint
 
-  #     - name: Install dependencies
-  #       run: deno ci
-
-  #     - name: Lint
-  #       run: deno lint
   type-check:
     runs-on: ubuntu-latest
     steps:
